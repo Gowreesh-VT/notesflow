@@ -179,6 +179,7 @@ export function TimelineView() {
   const updateItem = useWorkspace((s) => s.updateItem);
   const selectedItemId = useUi((s) => s.selectedItemId);
   const selectItem = useUi((s) => s.selectItem);
+  const setView = useUi((s) => s.setView);
   const today = useToday();
 
   const [zoom, setZoom] = useState<TimelineZoom>("week");
@@ -337,9 +338,18 @@ export function TimelineView() {
       </p>
 
       {tasks.length === 0 ? (
-        <p className="px-4 py-6 text-sm text-stone-500 sm:px-6 dark:text-stone-400">
-          Tasks with a due date show up here. Give a task a start date too to see it as a range.
-        </p>
+        <div className="flex flex-col items-start gap-3 px-4 py-6 sm:px-6">
+          <p className="text-sm text-stone-500 dark:text-stone-400">
+            Tasks with a due date show up here. Give a task a start date too to see it as a range.
+          </p>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={() => setView({ kind: "smart", id: "inbox" })}
+          >
+            Go to Inbox
+          </button>
+        </div>
       ) : (
         <section
           aria-label="Timeline"
