@@ -6,6 +6,7 @@ import clsx from "clsx";
 import { useToday } from "@/lib/hooks";
 import { completionStreak, completionsPerDay, todayTally } from "@/lib/progress";
 import { useWorkspace } from "@/store/workspace";
+import { useUi } from "@/store/ui";
 import { ViewHeader } from "./ViewHeader";
 import { formatDate } from "@/lib/locale";
 
@@ -14,6 +15,7 @@ const RANGES = [7, 30, 90] as const;
 /** Completion trends, streaks and a calm summary of today. */
 export function ProgressView() {
   const items = useWorkspace((s) => s.items);
+  const setView = useUi((s) => s.setView);
   const today = useToday();
   const [days, setDays] = useState<(typeof RANGES)[number]>(30);
   const per = useMemo(() => completionsPerDay(items, today, days), [items, today, days]);
@@ -59,6 +61,15 @@ export function ProgressView() {
                     ? "Pick the smallest one and start there."
                     : "Nothing due. Plan something, or enjoy the space."}
             </p>
+            {tally.remaining === 0 && tally.finished === 0 && (
+              <button
+                type="button"
+                className="btn btn-primary mt-3"
+                onClick={() => setView({ kind: "plan" })}
+              >
+                Plan my day
+              </button>
+            )}
           </div>
         </section>
 
