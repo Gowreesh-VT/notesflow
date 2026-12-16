@@ -35,6 +35,7 @@ export function ReviewView() {
   const updateItem = useWorkspace((s) => s.updateItem);
   const updateItems = useWorkspace((s) => s.updateItems);
   const selectItem = useUi((s) => s.selectItem);
+  const setView = useUi((s) => s.setView);
   const today = useToday();
   const [weeksBack, setWeeksBack] = useState(0);
   const [outcome, setOutcome] = useState<string | null>(null);
@@ -263,9 +264,18 @@ export function ReviewView() {
             )}
           </h2>
           {review.finished.length === 0 ? (
-            <p className="text-sm text-stone-500 dark:text-stone-400">
-              Nothing finished in this week yet.
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-sm text-stone-500 dark:text-stone-400">
+                Nothing finished in this week yet.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setView({ kind: "smart", id: "today" })}
+              >
+                Go to Today
+              </button>
+            </div>
           ) : (
             <ul className="space-y-1">
               {filterByOutcome(review.finished, outcome).map((item) => (
