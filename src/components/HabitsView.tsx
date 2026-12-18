@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Archive,
   ArchiveRestore,
@@ -203,6 +203,7 @@ export function HabitsView() {
   const addHabit = useWorkspace((s) => s.addHabit);
   const today = useToday();
   const [draft, setDraft] = useState("");
+  const draftInput = useRef<HTMLInputElement>(null);
   const [showArchived, setShowArchived] = useState(false);
   const days = useMemo(() => lastDays(today, 7), [today]);
   const active = habits.filter((h) => !h.archivedAt);
@@ -227,6 +228,7 @@ export function HabitsView() {
           }}
         >
           <input
+            ref={draftInput}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="New habit, e.g. “Read 20 pages”"
@@ -239,9 +241,18 @@ export function HabitsView() {
         </form>
 
         {active.length === 0 ? (
-          <p className="py-10 text-center text-sm text-stone-500 dark:text-stone-400">
-            Add a habit you want to build, then check it in each day.
-          </p>
+          <div className="flex flex-col items-center gap-3 py-10">
+            <p className="text-center text-sm text-stone-500 dark:text-stone-400">
+              Add a habit you want to build, then check it in each day.
+            </p>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => draftInput.current?.focus()}
+            >
+              <Plus size={16} aria-hidden /> Add a habit
+            </button>
+          </div>
         ) : (
           <ul className="space-y-2">
             {active.map((h) => (
