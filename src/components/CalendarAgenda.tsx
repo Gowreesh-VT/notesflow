@@ -114,12 +114,22 @@ function AgendaRow({ item, today, overdue }: { item: Item; today: string; overdu
 /** Upcoming days with their tasks, overdue tasks first. */
 export function CalendarAgenda({ today, tasks }: { today: string; tasks: Item[] }) {
   const groups = useMemo(() => agendaGroups(tasks, today), [tasks, today]);
+  const setView = useUi((s) => s.setView);
 
   if (groups.length === 0) {
     return (
-      <p className="px-6 py-10 text-center text-sm text-stone-500 dark:text-stone-400">
-        Nothing due in the next {AGENDA_DAYS} days.
-      </p>
+      <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
+        <p className="text-sm text-stone-500 dark:text-stone-400">
+          Nothing due in the next {AGENDA_DAYS} days.
+        </p>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => setView({ kind: "smart", id: "inbox" })}
+        >
+          Go to Inbox
+        </button>
+      </div>
     );
   }
 
